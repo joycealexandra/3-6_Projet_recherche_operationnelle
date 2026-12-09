@@ -36,6 +36,18 @@ int meilleure_arete(const Probleme *p, const Proposition *q,
         }
     return meilleur;
 }
+long long cout_total(const Probleme *p, const Proposition *q)
+{
+    long long total = 0;
+
+    for (int i = 0; i < p->n; i++) {
+        for (int j = 0; j < p->m; j++) {
+            total += (long long)p->cost[i][j] * q->flow[i][j];
+        }
+    }
+
+    return total;
+}
 int marche_pied(const Probleme *p, Proposition *q, int *iters) {
     int n = p->n, m = p->m, V = n + m;
     int E[MAX], F[MAX], file[2 * MAX];
