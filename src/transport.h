@@ -31,6 +31,8 @@ void afficher_marginaux(const Probleme *p, const int *E, const int *F);
 void nord_ouest(const Probleme *p, Proposition *q);
 void balas_hammer(const Probleme *p, Proposition *q);
 int cout_total(const Probleme *p, const Proposition *q);
+
+
     int detecter_cycle(const Proposition *q, int *cyc);
 int composantes(const Proposition *q, int *comp, int *file);
 void calculer_potentiels(const Probleme *p, const Proposition *q, int *E, int *F,char *seen, int *file);
