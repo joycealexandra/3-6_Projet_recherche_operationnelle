@@ -19,7 +19,7 @@ add_executable(3_6_transport
 
 # Executable 2 : Etude de complexite + generation des graphiques SVG
 add_executable(3_6_complexite
-        complexite/complexite.c
-        ${SOURCES_COMMUNES}
+    complexite/complexite.c
+    ${SOURCES_COMMUNES}
 )
 target_link_libraries(3_6_complexite m)
