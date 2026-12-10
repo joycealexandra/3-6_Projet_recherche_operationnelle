@@ -16,8 +16,8 @@ static void restaurer_console(void)
 static void executer_et_sauvegarder(const Probleme *p, int num_prob, int algo)
 {
     char fichier_trace[400];
-    const char *suffixe = (algo == 1) ? "no" : "bh";
-    const char *nom_algo = (algo == 1) ? "NORD-OUEST" : "BALAS-HAMMER";
+    const char *suffixe = (algo == 0) ? "no" : "bh";
+    const char *nom_algo = (algo == 0) ? "NORD-OUEST" : "BALAS-HAMMER";
 
     snprintf(fichier_trace, sizeof fichier_trace, "../traces/3-6-trace%d-%s.txt", num_prob, suffixe);
 
@@ -48,9 +48,9 @@ int main(void)
 
     do
     {
-        printf("\n================ MENU PROJET TRANSPORT (3-6) ================\n");
+        printf("\n\t\t MENU PROJET TRANSPORT  \n");
         printf("1. Tester un probleme de transport (1 a 24)\n");
-        printf("2. Generer automatiquement les 48 traces (NO + BH)\n");
+        printf("2. Generer automatiquement les 48 traces \n");
         printf("0. Quitter\n");
         printf("Entrez votre choix : ");
 
@@ -62,7 +62,7 @@ int main(void)
         switch (choix)
         {
         case 1:
-            printf("Entrez le numero du probleme a traiter (1 a 24) : ");
+            printf("Entrez le numero du probleme a traiter: ");
             if (scanf("%d", &probleme) != 1 || probleme < 1 || probleme > 24)
             {
                 while (getchar() != '\n');
@@ -78,8 +78,8 @@ int main(void)
                 break;
             }
 
-            printf("Choisissez l'algorithme initial (1 = Nord-Ouest, 2 = Balas-Hammer) : ");
-            if (scanf("%d", &algo) != 1 || (algo != 1 && algo != 2))
+            printf("Choisissez l'algorithme initial (0 = Nord-Ouest, 1 = Balas-Hammer) : ");
+            if (scanf("%d", &algo) != 1 || (algo != 0 && algo != 1))
             {
                 while (getchar() != '\n');
                 printf("Algorithme invalide.\n");
@@ -101,8 +101,8 @@ int main(void)
                     printf("Erreur lecture %s\n", fichier);
                     continue;
                 }
-                executer_et_sauvegarder(&p, num, 1); /* Nord-Ouest */
-                executer_et_sauvegarder(&p, num, 2); /* Balas-Hammer */
+                executer_et_sauvegarder(&p, num, 0); /* Nord-Ouest */
+                executer_et_sauvegarder(&p, num, 1); /* Balas-Hammer */
                 liberer_probleme(&p);
             }
             printf("\nGeneration des 48 traces terminee !\n");

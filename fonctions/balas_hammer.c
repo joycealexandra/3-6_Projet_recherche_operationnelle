@@ -1,7 +1,3 @@
-
-#include "transport.h"
-
-
 static int provision_restante[MAX];
 static int commande_restante[MAX];
 static char ligne_active[MAX];

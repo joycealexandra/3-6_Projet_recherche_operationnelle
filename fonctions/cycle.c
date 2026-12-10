@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "transport.h"
+#include "../src/transport.h"
 
 // Detection d'un cycle par BFS
 int detecter_cycle(const Proposition *q, int *cyc)

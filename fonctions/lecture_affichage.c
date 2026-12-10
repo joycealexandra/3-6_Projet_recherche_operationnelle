@@ -1,5 +1,4 @@
-#include "../src/transport.h"
-#include <stdio.h>
+
 
 /* Lecture au format de l'enonce (page 3) : n m, puis une ligne
    par fournisseur (m couts suivis de sa provision), puis les commandes.

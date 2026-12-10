@@ -31,6 +31,7 @@ void liberer_proposition(Proposition *q);
 
 /* Lecture et affichages */
 int lire_probleme(const char *fichier, Probleme *p);
+
 void afficher_couts(const Probleme *p);
 void afficher_proposition(const Probleme *p, const Proposition *q, const char *titre);
 void afficher_potentiels(const Probleme *p, const int *E, const int *F);
@@ -47,8 +48,8 @@ long long cout_total(const Probleme *p, const Proposition *q);
 int detecter_cycle(const Proposition *q, int *cyc);
 int composantes(const Proposition *q, int *comp, int *file);
 void calculer_potentiels(const Probleme *p, const Proposition *q, int *E, int *F, char *seen, int *file);
-int marche_pied(const Probleme *p, Proposition *q, int *iters);
-int resoudre_probleme(const Probleme *p, int algo);
+long long  marche_pied(const Probleme *p, Proposition *q, int *iters);
+long long  resoudre_probleme(const Probleme *p, int algo);
 
 /* Complexite */
 void generer_probleme(Probleme *p, int n);
