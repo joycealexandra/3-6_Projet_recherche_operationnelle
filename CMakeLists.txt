@@ -7,7 +7,7 @@ set(SOURCES_COMMUNES
         src/transport.h
         fonctions/lecture_affichage.c
         fonctions/balas_hammer.c
-        fonctions/nord_ouest.c
+        fonctions/nord_ouest_et_complexite.c
         fonctions/marche_pied.c
 )
 
