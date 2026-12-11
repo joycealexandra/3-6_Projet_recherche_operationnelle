@@ -39,6 +39,8 @@ int etude_complexite(int R, const int *tailles, int nb_tailles)
 
     for (int k = 0; k < nb_tailles && succes; k++) {
         int n = tailles[k];
+        printf("Traitement de n = %d (%d essais)... ", n, R);
+        fflush(stdout);
 
         for (int essai = 0; essai < R; essai++) {
             Probleme p = {0};
@@ -94,7 +96,7 @@ int etude_complexite(int R, const int *tailles, int nb_tailles)
             }
 
             fputc('\n', csv);
-        }
+        } printf("OK\n");
     }
 
     VERBOSE = ancien_verbose;
@@ -116,13 +118,12 @@ int main(void)
 
     srand((unsigned int)time(NULL));
 
-    printf("=== GROUPE NEW 3 - EQUIPE 6 | ETUDE DE COMPLEXITE ===\n");
+    printf("ETUDE DE COMPLEXITE\n");
     printf("Tailles testees : ");
     for (int i = 0; i < nb_tailles; i++) {
         printf("%d%s", tailles[i], (i + 1 < nb_tailles) ? ", " : "\n");
     }
     printf("Repetitions par taille (R) : %d\n", R);
-    printf("Calcul en cours (cela peut prendre quelques minutes pour n = 1000)...\n");
 
     if (!etude_complexite(R, tailles, nb_tailles)) {
         fprintf(stderr, "Erreur lors de l'execution de l'etude de complexite.\n");

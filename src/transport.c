@@ -493,8 +493,12 @@ long long cout_total(const Probleme *p, const Proposition *q)
 int detecter_cycle(const Proposition *q, int *cyc)
 {
     int n = q->n, m = q->m, V = n + m;
+    /* Un sommet peut être empilé plusieurs fois (une fois par voisin qui le découvre) :
+       la pile doit pouvoir contenir V + 2 x (nombre d'arêtes) éléments. */
+    size_t nb_aretes = 0;
+    for (size_t k = 0; k < (size_t)n * (size_t)m; k++) nb_aretes += (q->base[k] != 0);
     int *parent = malloc((size_t)V * sizeof(int));
-    int *pile   = malloc((size_t)V * sizeof(int));
+    int *pile   = malloc(((size_t)V + 2 * nb_aretes) * sizeof(int));
     char *etat  = calloc((size_t)V, sizeof(char));
     if (!parent || !pile || !etat) {
         free(parent); free(pile); free(etat);
@@ -559,13 +563,12 @@ int detecter_cycle(const Proposition *q, int *cyc)
     return len;
 }
 
-static void supprimer_cycles(const Probleme *p, Proposition *q)
+static void supprimer_cycles(const Probleme *p, Proposition *q, int entree_i, int entree_j)
 {
     int V = p->n + p->m;
     int *cyc = malloc((size_t)V * sizeof(int));
     if (!cyc) return;
     int a_des_cycles = 0;
-
 
     int len;
     while ((len = detecter_cycle(q, cyc)) > 0) {
@@ -581,12 +584,14 @@ static void supprimer_cycles(const Probleme *p, Proposition *q)
             else printf("C%d\n", cyc[0] - p->n + 1);
         }
 
+        /* Ancrer step = 0 sur l'arête nouvellement entrée (entree_i, entree_j) */
         int idx_zero = 0;
         for (int k = 0; k < len; k++) {
             int u = cyc[k], v = cyc[(k + 1) % len];
             int i = (u < p->n) ? u : v;
             int j = (u < p->n) ? (v - p->n) : (u - p->n);
-            if (q->flow[IDX(p->m, i, j)] == 0) {
+            if ((i == entree_i && j == entree_j) ||
+                (entree_i == -1 && q->flow[IDX(p->m, i, j)] == 0)) {
                 idx_zero = k;
                 break;
             }
@@ -600,7 +605,7 @@ static void supprimer_cycles(const Probleme *p, Proposition *q)
             int i = (u < p->n) ? u : v;
             int j = (u < p->n) ? (v - p->n) : (u - p->n);
             int f = q->flow[IDX(p->m, i, j)];
-            if (f < delta) {
+            if (f < delta || (f == delta && (i < min_i || (i == min_i && j < min_j)))) {
                 delta = f;
                 min_i = i;
                 min_j = j;
@@ -628,7 +633,6 @@ static void supprimer_cycles(const Probleme *p, Proposition *q)
     }
     free(cyc);
 }
-
 int composantes(const Proposition *q, int *comp, int *file)
 {
     int n = q->n, m = q->m, V = n + m;
@@ -751,7 +755,7 @@ void calculer_potentiels(const Probleme *p, const Proposition *q,
 }
 
 static int meilleure_arete(const Probleme *p, const Proposition *q,
-                           const int *E, const int *F, int *bi, int *bj)
+                           const int *E, const int *F, int *bi, int *bj, int bland)
 {
     int meilleur = 0;
     *bi = -1;
@@ -761,10 +765,17 @@ static int meilleure_arete(const Probleme *p, const Proposition *q,
             size_t idx = IDX(p->m, i, j);
             if (q->base[idx]) continue;
             int marginal = p->cost[idx] - (E[i] - F[j]);
-            if (marginal < meilleur) {
-                meilleur = marginal;
-                *bi = i;
-                *bj = j;
+            if (marginal < 0) {
+                if (bland) {
+                    *bi = i;
+                    *bj = j;
+                    return marginal;
+                }
+                if (marginal < meilleur) {
+                    meilleur = marginal;
+                    *bi = i;
+                    *bj = j;
+                }
             }
         }
     }
@@ -785,6 +796,9 @@ long long marche_pied(const Probleme *p, Proposition *q, int *iters)
     }
 
     int it = 0;
+    int bi = -1, bj = -1;
+    long long meilleur_cout = cout_total(p, q);
+    int iterations_sans_progres = 0;
     while (it < MAXIT) {
         it++;
         if (VERBOSE) {
@@ -800,8 +814,7 @@ long long marche_pied(const Probleme *p, Proposition *q, int *iters)
             else
                 printf("Proposition non dégénérée (%d arêtes à flux positif).\n", pos);
         }
-
-        supprimer_cycles(p, q);
+        supprimer_cycles(p, q, bi, bj);
         completer_connexite(p, q);
 
         calculer_potentiels(p, q, E, F, seen, file);
@@ -815,8 +828,17 @@ long long marche_pied(const Probleme *p, Proposition *q, int *iters)
             afficher_marginaux(p, E, F);
         }
 
-        int bi, bj;
-        int marginal = meilleure_arete(p, q, E, F, &bi, &bj);
+
+        /* Anti-cyclage : règle de Bland seulement si le coût stagne depuis V itérations */
+        long long cout_actuel = cout_total(p, q);
+        if (cout_actuel < meilleur_cout) {
+            meilleur_cout = cout_actuel;
+            iterations_sans_progres = 0;
+        } else {
+            iterations_sans_progres++;
+        }
+        int bland = (iterations_sans_progres > V);
+        int marginal = meilleure_arete(p, q, E, F, &bi, &bj, bland);
         if (bi < 0) {
             if (VERBOSE) printf("\nTous les coûts marginaux sont >= 0 : la proposition est OPTIMALE.\n");
             break;
