@@ -23,12 +23,10 @@ static void executer_et_sauvegarder(const Probleme *p, int num_prob, int algo)
 
     /* 1. Affichage dans la console */
     VERBOSE = 1;
-    printf("\n=== GROUPE NEW 3 - EQUIPE 6 | PROBLEME %d | %s ===\n", num_prob, nom_algo);
     resoudre_probleme(p, algo);
 
     /* 2. Enregistrement dans le fichier de trace */
     if (freopen(fichier_trace, "w", stdout) != NULL) {
-        printf("=== GROUPE NEW 3 - EQUIPE 6 | PROBLEME %d | %s ===\n", num_prob, nom_algo);
         resoudre_probleme(p, algo);
         fflush(stdout);
         restaurer_console();
@@ -71,12 +69,13 @@ int main(void)
             }
             while (getchar() != '\n');
 
-            snprintf(fichier, sizeof fichier, "../Problèmes/probleme%d.txt", probleme);
+            snprintf(fichier, sizeof fichier, "../Problemes/probleme%d.txt", probleme);
             if (!lire_probleme(fichier, &p))
             {
                 printf("Erreur lors de la lecture de %s.\n", fichier);
                 break;
             }
+            afficher_couts(&p);
 
             printf("Choisissez l'algorithme initial (0 = Nord-Ouest, 1 = Balas-Hammer) : ");
             if (scanf("%d", &algo) != 1 || (algo != 0 && algo != 1))
@@ -95,7 +94,7 @@ int main(void)
         case 2:
             for (int num = 1; num <= 24; num++)
             {
-                snprintf(fichier, sizeof fichier, "../Problèmes/probleme%d.txt", num);
+                snprintf(fichier, sizeof fichier, "../Problemes/probleme%d.txt", num);
                 if (!lire_probleme(fichier, &p))
                 {
                     printf("Erreur lecture %s\n", fichier);

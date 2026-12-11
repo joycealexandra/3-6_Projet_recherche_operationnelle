@@ -1,9 +1,4 @@
-#include "../src/transport.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <time.h>
 
 void nord_ouest(const Probleme *p, Proposition *q)
 {

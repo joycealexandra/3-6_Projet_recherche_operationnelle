@@ -5,10 +5,7 @@ set(CMAKE_C_STANDARD 11)
 
 set(SOURCES_COMMUNES
         src/transport.h
-        fonctions/lecture_affichage.c
-        fonctions/balas_hammer.c
-        fonctions/nord_ouest_et_complexite.c
-        fonctions/marche_pied.c
+        src/transport.c
 )
 
 # Executable 1 : Programme principal (resolution + 48 traces)
@@ -17,9 +14,12 @@ add_executable(3_6_transport
         ${SOURCES_COMMUNES}
 )
 
-# Executable 2 : Etude de complexite + generation des graphiques SVG
+# Executable 2 : Etude de complexite
 add_executable(3_6_complexite
-    complexite/complexite.c
-    ${SOURCES_COMMUNES}
+        complexite/complexite.c
+        ${SOURCES_COMMUNES}
 )
-target_link_libraries(3_6_complexite m)
+
+if(UNIX)
+    target_link_libraries(3_6_complexite m)
+endif()
