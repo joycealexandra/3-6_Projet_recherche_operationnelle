@@ -1,0 +1,151 @@
+
+Matrice des couts de transport :
+                      C1          C2   Provision
+          P1          50          20         100
+          P2          10          50         200
+          P3          55          40         100
+          P4          35          45         200
+          P5          12           8         200
+    Commande         300         500
+
+	 Proposition initiale : algorithme de Balas-Hammer 
+
+--- Algorithme de Balas-Hammer ---
+
+Étape 1 : coûts restants et pénalités
+                      C1          C2    Pénalité
+          P1          50          20          30
+          P2          10          50          40
+          P3          55          40          15
+          P4          35          45          10
+          P5          12           8           4
+    Pénalité           2          12
+Pénalité maximale = 40 : ligne P2
+Arête choisie : (P2,C1), coût 10, quantité 200
+  -> ligne P2 saturée
+
+Étape 2 : coûts restants et pénalités
+                      C1          C2    Pénalité
+          P1          50          20          30
+          P2           -           -           -
+          P3          55          40          15
+          P4          35          45          10
+          P5          12           8           4
+    Pénalité          23          12
+Pénalité maximale = 30 : ligne P1
+Arête choisie : (P1,C2), coût 20, quantité 100
+  -> ligne P1 saturée
+
+Étape 3 : coûts restants et pénalités
+                      C1          C2    Pénalité
+          P1           -           -           -
+          P2           -           -           -
+          P3          55          40          15
+          P4          35          45          10
+          P5          12           8           4
+    Pénalité          23          32
+Pénalité maximale = 32 : colonne C2
+Arête choisie : (P5,C2), coût 8, quantité 200
+  -> ligne P5 saturée
+
+Étape 4 : coûts restants et pénalités
+                      C1          C2    Pénalité
+          P1           -           -           -
+          P2           -           -           -
+          P3          55          40          15
+          P4          35          45          10
+          P5           -           -           -
+    Pénalité          20           5
+Pénalité maximale = 20 : colonne C1
+Arête choisie : (P4,C1), coût 35, quantité 100
+  -> colonne C1 saturée
+
+Étape 5 : coûts restants et pénalités
+                      C1          C2    Pénalité
+          P1           -           -           -
+          P2           -           -           -
+          P3           -          40           0
+          P4           -          45           0
+          P5           -           -           -
+    Pénalité           -           5
+Pénalité maximale = 5 : colonne C2
+Arête choisie : (P3,C2), coût 40, quantité 100
+  -> ligne P3 saturée
+
+Étape 6 : coûts restants et pénalités
+                      C1          C2    Pénalité
+          P1           -           -           -
+          P2           -           -           -
+          P3           -           -           -
+          P4           -          45           0
+          P5           -           -           -
+    Pénalité           -           0
+Pénalité maximale = 0 : ligne P4 colonne C2
+Arête choisie : (P4,C2), coût 45, quantité 100
+  -> ligne P4 saturée
+  -> colonne C2 saturée
+
+Proposition initiale
+                      C1          C2   Provision
+          P1           -         100         100
+          P2         200           -         200
+          P3           -         100         100
+          P4         100         100         200
+          P5           -         200         200
+    Commande         300         500
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition initiale : 17600
+
+	 Itération 1 
+
+Proposition de transport
+                      C1          C2   Provision
+          P1           -         100         100
+          P2         200           -         200
+          P3           -         100         100
+          P4         100         100         200
+          P5           -         200         200
+    Commande         300         500
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition : 17600
+Proposition non dégénérée (6 arêtes à flux positif).
+Graphe acyclique (aucun cycle détecté).
+Graphe connexe (1 seule composante connexe).
+
+Potentiels par sommet :
+  E(P1)=0  E(P2)=0  E(P3)=20  E(P4)=25  E(P5)=-12  
+  E(C1)=-10  E(C2)=-20  
+
+Table des couts potentiels E(Pi) - E(Cj) :
+                      C1          C2
+          P1          10          20
+          P2          10          20
+          P3          30          40
+          P4          35          45
+          P5          -2           8
+
+Table des couts marginaux :
+                      C1          C2
+          P1          40           0
+          P2           0          30
+          P3          25           0
+          P4           0           0
+          P5          14           0
+
+Tous les coûts marginaux sont >= 0 : la proposition est OPTIMALE.
+
+	 RÉSULTAT 
+
+Proposition de transport optimale
+                      C1          C2   Provision
+          P1           -         100         100
+          P2         200           -         200
+          P3           -         100         100
+          P4         100         100         200
+          P5           -         200         200
+    Commande         300         500
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total optimal : 17600   (1 itération(s) du marche-pied)

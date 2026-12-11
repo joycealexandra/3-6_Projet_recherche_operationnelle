@@ -1,0 +1,92 @@
+
+Matrice des couts de transport :
+                      C1          C2   Provision
+          P1          30          20         100
+          P2          10          50         100
+    Commande         100         100
+
+	 Proposition initiale : algorithme du Nord-Ouest 
+
+Proposition initiale
+                      C1          C2   Provision
+          P1         100           -         100
+          P2           -         100         100
+    Commande         100         100
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition initiale : 8000
+
+	 Itération 1 
+
+Proposition de transport
+                      C1          C2   Provision
+          P1         100           -         100
+          P2           -         100         100
+    Commande         100         100
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition : 8000
+Proposition dégénérée : 2 arêtes à flux positif pour 3 attendues (n+m-1).
+Graphe acyclique (aucun cycle détecté).
+Graphe non connexe (2 sous-graphes) :
+  Sous-graphe 1 : { P1 C1 }
+  Sous-graphe 2 : { P2 C2 }
+  -> Ajout de l'arête dégénérée (P2,C1) de coût 10 et de flux 0.
+
+Potentiels par sommet :
+  E(P1)=0  E(P2)=-20  
+  E(C1)=-30  E(C2)=-70  
+
+Table des couts potentiels E(Pi) - E(Cj) :
+                      C1          C2
+          P1          30          70
+          P2          10          50
+
+Table des couts marginaux :
+                      C1          C2
+          P1           0         -50
+          P2           0           0
+
+Meilleure arête améliorante : (P1,C2), coût marginal -50. Ajout à la proposition.
+
+	 Itération 2 
+
+Proposition de transport
+                      C1          C2   Provision
+          P1         100           0         100
+          P2           0         100         100
+    Commande         100         100
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition : 8000
+Proposition dégénérée : 2 arêtes à flux positif pour 3 attendues (n+m-1).
+Cycle détecté (longueur 4) : C1 - P2 - C2 - P1 - C1
+  -> Delta = 100, arête (P2,C2) retirée de la base.
+Graphe connexe (1 seule composante connexe).
+
+Potentiels par sommet :
+  E(P1)=0  E(P2)=-20  
+  E(C1)=-30  E(C2)=-20  
+
+Table des couts potentiels E(Pi) - E(Cj) :
+                      C1          C2
+          P1          30          20
+          P2          10           0
+
+Table des couts marginaux :
+                      C1          C2
+          P1           0           0
+          P2           0          50
+
+Tous les coûts marginaux sont >= 0 : la proposition est OPTIMALE.
+
+	 RÉSULTAT 
+
+Proposition de transport optimale
+                      C1          C2   Provision
+          P1           0         100         100
+          P2         100           -         100
+    Commande         100         100
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total optimal : 3000   (2 itération(s) du marche-pied)

@@ -1,0 +1,88 @@
+
+Matrice des couts de transport :
+                      C1          C2   Provision
+          P1          30           1         600
+          P2           1          30         500
+    Commande         100        1000
+
+	 Proposition initiale : algorithme de Balas-Hammer 
+
+--- Algorithme de Balas-Hammer ---
+
+Étape 1 : coûts restants et pénalités
+                      C1          C2    Pénalité
+          P1          30           1          29
+          P2           1          30          29
+    Pénalité          29          29
+Pénalité maximale = 29 : ligne P1 ligne P2 colonne C1 colonne C2
+Arête choisie : (P1,C2), coût 1, quantité 600
+  -> ligne P1 saturée
+
+Étape 2 : coûts restants et pénalités
+                      C1          C2    Pénalité
+          P1           -           -           -
+          P2           1          30          29
+    Pénalité           0           0
+Pénalité maximale = 29 : ligne P2
+Arête choisie : (P2,C1), coût 1, quantité 100
+  -> colonne C1 saturée
+
+Étape 3 : coûts restants et pénalités
+                      C1          C2    Pénalité
+          P1           -           -           -
+          P2           -          30           0
+    Pénalité           -           0
+Pénalité maximale = 0 : ligne P2 colonne C2
+Arête choisie : (P2,C2), coût 30, quantité 400
+  -> ligne P2 saturée
+  -> colonne C2 saturée
+
+Proposition initiale
+                      C1          C2   Provision
+          P1           -         600         600
+          P2         100         400         500
+    Commande         100        1000
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition initiale : 12700
+
+	 Itération 1 
+
+Proposition de transport
+                      C1          C2   Provision
+          P1           -         600         600
+          P2         100         400         500
+    Commande         100        1000
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition : 12700
+Proposition non dégénérée (3 arêtes à flux positif).
+Graphe acyclique (aucun cycle détecté).
+Graphe connexe (1 seule composante connexe).
+
+Potentiels par sommet :
+  E(P1)=0  E(P2)=29  
+  E(C1)=28  E(C2)=-1  
+
+Table des couts potentiels E(Pi) - E(Cj) :
+                      C1          C2
+          P1         -28           1
+          P2           1          30
+
+Table des couts marginaux :
+                      C1          C2
+          P1          58           0
+          P2           0           0
+
+Tous les coûts marginaux sont >= 0 : la proposition est OPTIMALE.
+
+	 RÉSULTAT 
+
+Proposition de transport optimale
+                      C1          C2   Provision
+          P1           -         600         600
+          P2         100         400         500
+    Commande         100        1000
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total optimal : 12700   (1 itération(s) du marche-pied)

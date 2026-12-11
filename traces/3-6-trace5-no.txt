@@ -1,0 +1,110 @@
+
+Matrice des couts de transport :
+                      C1          C2          C3   Provision
+          P1           5           7           8          25
+          P2           6           8           5          25
+          P3           6           7           7          25
+    Commande          35          20          20
+
+	 Proposition initiale : algorithme du Nord-Ouest 
+
+Proposition initiale
+                      C1          C2          C3   Provision
+          P1          25           -           -          25
+          P2          10          15           -          25
+          P3           -           5          20          25
+    Commande          35          20          20
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition initiale : 480
+
+	 Itération 1 
+
+Proposition de transport
+                      C1          C2          C3   Provision
+          P1          25           -           -          25
+          P2          10          15           -          25
+          P3           -           5          20          25
+    Commande          35          20          20
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition : 480
+Proposition non dégénérée (5 arêtes à flux positif).
+Graphe acyclique (aucun cycle détecté).
+Graphe connexe (1 seule composante connexe).
+
+Potentiels par sommet :
+  E(P1)=0  E(P2)=1  E(P3)=0  
+  E(C1)=-5  E(C2)=-7  E(C3)=-7  
+
+Table des couts potentiels E(Pi) - E(Cj) :
+                      C1          C2          C3
+          P1           5           7           7
+          P2           6           8           8
+          P3           5           7           7
+
+Table des couts marginaux :
+                      C1          C2          C3
+          P1           0           0           1
+          P2           0           0          -3
+          P3           1           0           0
+
+Meilleure arête améliorante : (P2,C3), coût marginal -3. Ajout à la proposition.
+
+	 Itération 2 
+
+Proposition de transport
+                      C1          C2          C3   Provision
+          P1          25           -           -          25
+          P2          10          15           0          25
+          P3           -           5          20          25
+    Commande          35          20          20
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition : 480
+Proposition non dégénérée (5 arêtes à flux positif).
+Cycle détecté (longueur 4) : C2 - P3 - C3 - P2 - C2
+  -> Delta = 15, arête (P2,C2) retirée de la base.
+Graphe connexe (1 seule composante connexe).
+
+Potentiels par sommet :
+  E(P1)=0  E(P2)=1  E(P3)=3  
+  E(C1)=-5  E(C2)=-4  E(C3)=-4  
+
+Table des couts potentiels E(Pi) - E(Cj) :
+                      C1          C2          C3
+          P1           5           4           4
+          P2           6           5           5
+          P3           8           7           7
+
+Table des couts marginaux :
+                      C1          C2          C3
+          P1           0           3           4
+          P2           0           3           0
+          P3          -2           0           0
+
+Meilleure arête améliorante : (P3,C1), coût marginal -2. Ajout à la proposition.
+
+	 Itération 3 
+
+Proposition de transport
+                      C1          C2          C3   Provision
+          P1          25           -           -          25
+          P2          10           -          15          25
+          P3           0          20           5          25
+    Commande          35          20          20
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition : 435
+Proposition non dégénérée (5 arêtes à flux positif).
+Cycle détecté (longueur 4) : P2 - C3 - P3 - C1 - P2
+  -> Delta = 5, arête (P3,C3) retirée de la base.
+Graphe connexe (1 seule composante connexe).
+
+Potentiels par sommet :
+  E(P1)=0  E(P2)=1  E(P3)=1  
+  E(C1)=-5  E(C2)=-6  E(C3)=-4  
+
+Table des couts potentiels E(Pi) - E(Cj) :
+                      C1          C2          C3
+          P1           

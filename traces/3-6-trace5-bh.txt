@@ -1,0 +1,109 @@
+=== GROUPE NEW 3 - EQUIPE 6 | PROBLEME 5 | BALAS-HAMMER ===
+
+########## Proposition initiale : algorithme de Balas-Hammer ##########
+
+--- Algorithme de Balas-Hammer ---
+
+Étape 1 : coûts restants et pénalités
+                      C1          C2          C3    Pénalité
+          P1           5           7           8           2
+          P2           6           8           5           1
+          P3           6           7           7           1
+    Pénalité           1           0           2
+Pénalité maximale = 2 : ligne P1 colonne C3
+Arête choisie : (P1,C1), coût 5, quantité 25
+  -> ligne P1 saturée
+
+Étape 2 : coûts restants et pénalités
+                      C1          C2          C3    Pénalité
+          P1           -           -           -           -
+          P2           6           8           5           1
+          P3           6           7           7           1
+    Pénalité           0           1           2
+Pénalité maximale = 2 : colonne C3
+Arête choisie : (P2,C3), coût 5, quantité 20
+  -> colonne C3 saturée
+
+Étape 3 : coûts restants et pénalités
+                      C1          C2          C3    Pénalité
+          P1           -           -           -           -
+          P2           6           8           -           2
+          P3           6           7           -           1
+    Pénalité           0           1           -
+Pénalité maximale = 2 : ligne P2
+Arête choisie : (P2,C1), coût 6, quantité 5
+  -> ligne P2 saturée
+
+Étape 4 : coûts restants et pénalités
+                      C1          C2          C3    Pénalité
+          P1           -           -           -           -
+          P2           -           -           -           -
+          P3           6           7           -           1
+    Pénalité           0           0           -
+Pénalité maximale = 1 : ligne P3
+Arête choisie : (P3,C1), coût 6, quantité 5
+  -> colonne C1 saturée
+
+Étape 5 : coûts restants et pénalités
+                      C1          C2          C3    Pénalité
+          P1           -           -           -           -
+          P2           -           -           -           -
+          P3           -           7           -           0
+    Pénalité           -           0           -
+Pénalité maximale = 0 : ligne P3 colonne C2
+Arête choisie : (P3,C2), coût 7, quantité 20
+  -> ligne P3 saturée
+  -> colonne C2 saturée
+
+Proposition initiale
+                      C1          C2          C3   Provision
+          P1          25           -           -          25
+          P2           5           -          20          25
+          P3           5          20           -          25
+    Commande          35          20          20
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition initiale : 425
+
+	 Itération 1 
+
+Proposition de transport
+                      C1          C2          C3   Provision
+          P1          25           -           -          25
+          P2           5           -          20          25
+          P3           5          20           -          25
+    Commande          35          20          20
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total de la proposition : 425
+Proposition non dégénérée (5 arêtes à flux positif).
+
+Potentiels par sommet :
+  E(P1)=0  E(P2)=1  E(P3)=1  
+  E(C1)=-5  E(C2)=-6  E(C3)=-4  
+
+Table des couts potentiels E(Pi) - E(Cj) :
+                      C1          C2          C3
+          P1           5           6           4
+          P2           6           7           5
+          P3           6           7           5
+
+Table des couts marginaux :
+                      C1          C2          C3
+          P1           0           1           4
+          P2           0           1           0
+          P3           0           0           2
+
+Tous les coûts marginaux sont >= 0 : la proposition est OPTIMALE.
+
+########## RÉSULTAT ##########
+
+Proposition de transport optimale
+                      C1          C2          C3   Provision
+          P1          25           -           -          25
+          P2           5           -          20          25
+          P3           5          20           -          25
+    Commande          35          20          20
+- : hors base ; 0 : arete de base de flux nul.
+
+Coût total optimal : 425   (1 itération(s) du marche-pied)
